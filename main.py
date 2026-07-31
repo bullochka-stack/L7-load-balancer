@@ -10,13 +10,14 @@ class RoundRobin:
         self.idx = 0
 
     def pick(self):
-        # TODO: return the next backend in round-robin order
-        # advance the internal counter so the next call returns the next
-        pass
+        result = 'EMPTY'
+        if self.pool:
+            result = self.pool[self.idx % len(self.pool)]
+        self.idx += 1
+        return result
 
     def reset(self):
-        # TODO: reset counter to 0 without changing pool
-        pass
+        self.idx = 0
 
 
 def main():
