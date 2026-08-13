@@ -1,4 +1,6 @@
 import sys
+from typing import List, Tuple
+
 
 class SmoothWeightedRR:
     def __init__(self):
@@ -6,7 +8,7 @@ class SmoothWeightedRR:
         self.weights = []
         self.current = []
 
-    def set_pool(self, backends: list[tuple[str, int]]) -> None:
+    def set_pool(self, backends: List[Tuple[str, int]]) -> None:
         self.backends = backends
         self.weights = [backend[1] for backend in self.backends]
 
